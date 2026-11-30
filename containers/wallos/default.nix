@@ -3,7 +3,7 @@
 {
   virtualisation.oci-containers.containers = {
     wallos = {
-      image = "bellamy/wallos:5.11.3";
+      image = "bellamy/wallos:5.13.0";
       autoStart = true;
       extraOptions = [
         "--pull=newer"
