@@ -1,7 +1,7 @@
 { config, ... }: {
   virtualisation.oci-containers.containers = {
     changedetection = {
-      image = "ghcr.io/dgtlmoon/changedetection.io:0.70.4";
+      image = "ghcr.io/dgtlmoon/changedetection.io:0.71.1";
       autoStart = true;
       extraOptions = [
         "--pull=newer"
