@@ -30,11 +30,8 @@ in {
   # zswap values are genuine kernel boot parameters, so they go in kernelParams;
   # vm.swappiness is NOT a kernel boot parameter (only a sysctl), so it must go
   # through boot.kernel.sysctl or the kernel silently ignores it.
-  boot.kernelParams = [
-    "zswap.enabled=1"
-    "zswap.compressor=zstd"
-    "zswap.zpool=zsmalloc"
-  ];
+  boot.kernelParams =
+    [ "zswap.enabled=1" "zswap.compressor=zstd" "zswap.zpool=zsmalloc" ];
   boot.kernel.sysctl."vm.swappiness" = "10";
 
   nix.settings = {
@@ -195,11 +192,18 @@ in {
     flake = "github:gaelgoth/nix-homelab";
   };
 
-  # Use same GitHub Token as hermes agent
-  systemd.services.nixos-upgrade = {
-    serviceConfig.EnvironmentFile = [ config.sops.secrets."hermes-env".path ];
-    environment.NIX_CONFIG = "access-tokens=github.com=\${GITHUB_TOKEN}";
-  };
+  # Authenticate GitHub flake fetches during the nightly upgrade. The daily
+  # `nixos-rebuild --refresh` re-fetches every GitHub flake input; the
+  # unauthenticated budget (60 req/hr/IP) is the root cause of the recurring
+  # 429 failures of nixos-upgrade.service. Reuse the GITHUB_TOKEN from the
+  # hermes-env sops secret: EnvironmentFile loads it into the unit's env, then
+  # bash expands it at runtime into `--option access-tokens github.com=<token>`
+  # (5,000 req/hr budget). NOTE: systemd does NOT expand ${VAR} in
+  # Environment= lines, so this cannot be done via environment.NIX_CONFIG.
+  system.autoUpgrade.flags =
+    [ "--option" "access-tokens" "github.com=$GITHUB_TOKEN" ];
+  systemd.services.nixos-upgrade.serviceConfig.EnvironmentFile =
+    [ config.sops.secrets."hermes-env".path ];
 
   # Homelab shared option overrides (Phase 1 migration from vars.nix)
   homelab = {
