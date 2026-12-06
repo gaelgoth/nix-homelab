@@ -3,7 +3,7 @@
 {
   virtualisation.oci-containers.containers = {
     handbrake = {
-      image = "jlesage/handbrake:v26.11.2";
+      image = "jlesage/handbrake:v26.12.1";
       autoStart = true;
       extraOptions = [
         "--pull=newer"
