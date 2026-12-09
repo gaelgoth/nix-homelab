@@ -6,7 +6,7 @@ in {
 
   virtualisation.oci-containers.containers = {
     syncthing = {
-      image = "syncthing/syncthing:2.1.7";
+      image = "syncthing/syncthing:2.2.0";
       autoStart = true;
       extraOptions = [
         "--pull=newer"
