@@ -2,7 +2,7 @@
   virtualisation.oci-containers.containers = {
     transmission = {
       # Using linuxserver.io image for Transmission
-      image = "lscr.io/linuxserver/transmission:4.1.4";
+      image = "lscr.io/linuxserver/transmission:4.1.5";
       autoStart = true;
       dependsOn = [ "gluetun" ];
       extraOptions = [
