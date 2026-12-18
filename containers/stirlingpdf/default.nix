@@ -3,7 +3,7 @@
 {
   virtualisation.oci-containers.containers = {
     stirlingpdf = {
-      image = "frooodle/s-pdf:3.6.1";
+      image = "frooodle/s-pdf:3.6.2";
       autoStart = true;
       extraOptions = [
         "--pull=newer"
