@@ -1,7 +1,7 @@
 { config, ... }: {
   virtualisation.oci-containers.containers = {
     dozzle = {
-      image = "amir20/dozzle:v11.6.3";
+      image = "amir20/dozzle:v11.6.4";
       autoStart = true;
       extraOptions = [
         "--pull=newer"
