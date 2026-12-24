@@ -25,7 +25,7 @@
 
   virtualisation.oci-containers.containers = {
     adguardhome = {
-      image = "adguard/adguardhome:v1.0.2";
+      image = "adguard/adguardhome:v1.0.3";
       autoStart = true;
       extraOptions = [
         "--pull=newer"
