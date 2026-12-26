@@ -2,7 +2,7 @@
   sops.secrets.wireguard-private-key = { };
   virtualisation.oci-containers.containers = {
     gluetun = {
-      image = "qmcgaw/gluetun:v3.41.3";
+      image = "qmcgaw/gluetun:v3.41.4";
       autoStart = true;
       extraOptions = [
         "--pull=newer"
